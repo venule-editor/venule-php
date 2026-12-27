@@ -1,0 +1,132 @@
+name = "venule-php"
+version = "0.1.0"
+about = "PHP and Blade for Venule"
+api = 1
+
+# The only programs main.lua may run.
+programs = ["php", "composer", "vendor/bin/phpunit", "vendor/bin/pest"]
+
+# A project is the nearest folder with one of these.
+root = ["composer.json"]
+
+[[language]]
+name = "php"
+files = ["*.php", "*.phtml", "artisan"]
+syntax = "syntax/php.toml"
+ink = "mauve"
+comment = "//"
+indent_end = [":"]
+
+[[language]]
+name = "blade"
+files = ["*.blade.php"]
+syntax = "syntax/blade.toml"
+comment = "{{-- --}}"
+ink = "red"
+indent_start = [
+  "@if", "@else", "@elseif", "@unless", "@isset", "@empty", "@auth", "@guest", "@can", "@switch", "@case",
+  "@for", "@foreach", "@forelse", "@while", "@section", "@push", "@once", "@php", "@error", "@env", "@production",
+]
+
+# The first server is used unless config.toml names another one.
+[[server]]
+name = "intelephense"
+program = "intelephense"
+args = ["--stdio"]
+languages = { php = "php" }
+root = ["composer.json", ".git"]
+install = "npm install -g intelephense"
+
+[[server]]
+name = "phpantom"
+program = "phpantom_lsp"
+languages = { php = "php", blade = "blade" }
+root = [".phpantom.toml", "composer.json", ".git"]
+install = "brew install phpantom-lsp"
+
+[[server]]
+name = "phpactor"
+program = "phpactor"
+args = ["language-server"]
+languages = { php = "php" }
+root = [".phpactor.json", "composer.json", ".git"]
+install = "see https://phpactor.readthedocs.io"
+
+[[formatter]]
+program = "vendor/bin/pint"
+args = ["--stdin-filename={file}"]
+languages = ["php"]
+config = ["vendor/bin/pint"]
+
+[[command]]
+title = "Run the test here"
+name = "test"
+menu = "at"
+hint = "test here"
+languages = ["php"]
+run = "test_here"
+
+[[command]]
+title = "Run the tests in this file"
+menu = "aT"
+hint = "tests in file"
+languages = ["php"]
+run = "test_file"
+
+[[command]]
+title = "Run all tests"
+menu = "aA"
+hint = "all tests"
+languages = ["php"]
+run = "test_all"
+
+[[command]]
+title = "Run the last tests again"
+menu = "ar"
+hint = "tests again"
+languages = ["php", "blade"]
+run = "test_again"
+
+[[command]]
+title = "Jump between class and test"
+menu = "aj"
+hint = "class and test"
+languages = ["php"]
+run = "class_and_test"
+
+[[command]]
+title = "New class"
+name = "class"
+menu = "an"
+hint = "new class"
+languages = ["php", "blade"]
+run = "new_class"
+
+[[command]]
+title = "Artisan command"
+name = "artisan"
+menu = "aa"
+hint = "artisan"
+languages = ["php", "blade"]
+run = "artisan"
+
+[[command]]
+title = "Composer command"
+name = "composer"
+menu = "ac"
+hint = "composer"
+run = "composer"
+languages = ["php", "blade"]
+
+[[on]]
+event = "create"
+languages = ["php"]
+run = "created"
+
+[[setting]]
+name = "fill_new_files"
+default = true
+
+[[setting]]
+name = "strict_types"
+default = false

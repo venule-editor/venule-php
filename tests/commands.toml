@@ -1,0 +1,47 @@
+[[test]]
+name = "an Artisan command runs with what you add, and its file opens"
+open = "routes/web.php"
+keys = " aamake:m<Enter>Post --table='my posts'<Enter>"
+[test.files]
+"composer.json" = "{}"
+"artisan" = ""
+"routes/web.php" = "<?php\n"
+"app/Models/Post.php" = "<?php // post\n"
+[[test.runs]]
+command = "php artisan list --format=json"
+out = '{"commands":[{"name":"list","description":"List commands"},{"name":"make:model","description":"Create a model"},{"name":"tinker","description":"Play"}]}'
+[[test.runs]]
+command = "php artisan make:model Post --table=my posts --no-interaction"
+out = "\n   INFO  Model [app/Models/Post.php] created successfully.\n"
+[test.expect]
+file = "app/Models/Post.php"
+message = "app/Models/Post.php created"
+
+[[test]]
+name = "a Composer command that fails says so and keeps its output"
+open = "a.php"
+keys = " acreq<Enter>x/y<Enter>"
+files = { "composer.json" = "{}", "a.php" = "<?php\n" }
+[[test.runs]]
+command = "composer list --format=json"
+out = '{"commands":[{"name":"require","description":"Adds packages"}]}'
+[[test.runs]]
+command = "composer require x/y --no-interaction"
+code = 1
+out = "Could not find x/y"
+[test.expect]
+message = "require x/y failed"
+output = "Could not find x/y"
+
+[[test]]
+name = "Pint formats, and only what differs changes"
+open = "a.php:4"
+keys = " af"
+files = { "composer.json" = "{}", "vendor/bin/pint" = "", "a.php" = "<?php\n\nf( 1 );\n$x = 1;\n" }
+[[test.runs]]
+command = "vendor/bin/pint --stdin-filename=a.php"
+out = "<?php\n\nf(1);\n$x = 1;\n"
+[test.expect]
+text = "<?php\n\nf(1);\n$x = 1;\n"
+message = "Formatted"
+cursor = "4:1"

@@ -1,0 +1,82 @@
+[[test]]
+name = "a new class gets its folder and namespace from composer.json"
+open = "app/Models/User.php"
+keys = " anMail/Sender<Enter>areturn 1;<Esc>"
+[test.files]
+"composer.json" = '{"autoload": {"psr-4": {"App\\": "app/", "App\\Models\\Mail\\": "mail/"}}}'
+"app/Models/User.php" = "<?php\n"
+[test.expect]
+file = "mail/Sender.php"
+text = "<?php\n\nnamespace App\\Models\\Mail;\n\nclass Sender\n{\n    return 1;\n}\n"
+
+[[test]]
+name = "a new interface"
+open = "app/User.php"
+keys = " anCanLogin interface<Enter>"
+[test.files]
+"composer.json" = '{"autoload": {"psr-4": {"App\\": "app"}}}'
+"app/User.php" = "<?php\n"
+[test.expect]
+file = "app/CanLogin.php"
+text = "<?php\n\nnamespace App;\n\ninterface CanLogin\n{\n    \n}\n"
+
+[[test]]
+name = "a class that exists opens"
+open = "app/User.php"
+keys = " an<C-u>App\\Post<Enter>"
+[test.files]
+"composer.json" = '{"autoload": {"psr-4": {"App\\": "app/"}}}'
+"app/User.php" = "<?php\n"
+"app/Post.php" = "<?php // post\n"
+[test.expect]
+file = "app/Post.php"
+message = "app/Post.php is there already"
+
+[[test]]
+name = "a new file starts with its class"
+open = "app/User.php"
+keys = ":e /p/app/Http/Kernel.php<Enter>"
+config = "[plugins.venule-php]\nstrict_types = true\n"
+[test.files]
+"composer.json" = '{"autoload": {"psr-4": {"App\\": "app/"}}}'
+"app/User.php" = "<?php\n"
+[test.expect]
+file = "app/Http/Kernel.php"
+text = "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Http;\n\nclass Kernel\n{\n    \n}\n"
+cursor = "9:4"
+
+[[test]]
+name = "from a class to its test and back"
+open = "app/Services/Mailer.php"
+keys = " aj aj"
+[test.files]
+"composer.json" = "{}"
+"app/Services/Mailer.php" = "<?php\n"
+"tests/Unit/Services/MailerTest.php" = "<?php\n"
+[test.expect]
+file = "app/Services/Mailer.php"
+
+[[test]]
+name = "several tests make a list, the nearest first"
+open = "app/Services/Mailer.php"
+keys = " aj"
+[test.files]
+"composer.json" = "{}"
+"app/Services/Mailer.php" = "<?php\n"
+"tests/Unit/MailerTest.php" = "<?php\n"
+"tests/Unit/Services/MailerTest.php" = "<?php\n"
+[test.expect]
+list = ["tests/Unit/Services/MailerTest.php", "tests/Unit/MailerTest.php"]
+
+[[test]]
+name = "a missing test can be created"
+open = "app/Services/Mailer.php"
+keys = " aj<Enter>"
+[test.files]
+"composer.json" = '{"autoload": {"psr-4": {"App\\": "app/"}}, "autoload-dev": {"psr-4": {"Tests\\": "tests/"}}}'
+"app/Services/Mailer.php" = "<?php\n"
+"tests/TestCase.php" = "<?php\n"
+"tests/Unit/A.php" = "<?php\n"
+[test.expect]
+file = "tests/Unit/Services/MailerTest.php"
+text = "<?php\n\nnamespace Tests\\Unit\\Services;\n\nuse PHPUnit\\Framework\\TestCase;\n\nclass MailerTest extends TestCase\n{\n    \n}\n"

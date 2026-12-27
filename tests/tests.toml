@@ -1,0 +1,87 @@
+[[test]]
+name = "the test around the cursor runs, and its failure becomes a problem"
+open = "tests/Unit/SumTest.php:9"
+keys = " at"
+[test.files]
+"composer.json" = "{}"
+"vendor/bin/phpunit" = ""
+"tests/Unit/SumTest.php" = """
+<?php
+
+class SumTest extends TestCase
+{
+    #[Test]
+    public function it_adds(): void
+    {
+        $x = 1 + 1;
+        $this->assertSame(3, $x);
+    }
+}
+"""
+[[test.runs]]
+command = "vendor/bin/phpunit --teamcity --filter /::it_adds( |$)/ tests/Unit/SumTest.php"
+code = 1
+out = """
+PHPUnit 12.5.51 by Sebastian Bergmann and contributors.
+
+##teamcity[testCount count='1' flowId='1']
+##teamcity[testStarted name='it_adds' locationHint='php_qn:///p/tests/Unit/SumTest.php::\\SumTest::it_adds' flowId='1']
+##teamcity[testFailed name='it_adds' message='Failed asserting that |'2|' is |[3|].' details='/p/vendor/x/Y.php:4|n/p/app/A.php:3|n/p/tests/Unit/SumTest.php:9|n' duration='0' flowId='1']
+##teamcity[testFinished name='it_adds' duration='0' flowId='1']
+"""
+[test.expect]
+problems = ["tests/Unit/SumTest.php:9: it_adds: Failed asserting that '2' is [3]."]
+message = "1 of 1 test failed. ]d goes there, Space o shows more"
+
+[[test]]
+name = "a test of Pest runs by its description"
+open = "tests/SumTest.php:5"
+keys = " at"
+[test.files]
+"composer.json" = "{}"
+"vendor/bin/pest" = ""
+"tests/SumTest.php" = """
+<?php
+
+describe('sum', function () {
+    it('adds (really)', function () {
+        expect(1 + 1)->toBe(2);
+    });
+});
+"""
+[[test.runs]]
+command = 'vendor/bin/pest --teamcity --filter it adds \(really\) tests/SumTest.php'
+out = """
+##teamcity[testStarted name='it adds (really)' locationHint='pest_qn://tests/SumTest.php::it adds (really)' flowId='1']
+##teamcity[testFinished name='it adds (really)' duration='0' flowId='1']
+"""
+[test.expect]
+message = "1 test passed"
+problems = []
+
+[[test]]
+name = "the last run again, and a crash shows the output"
+open = "tests/SumTest.php"
+keys = " aT ar"
+[test.files]
+"composer.json" = "{}"
+"vendor/bin/phpunit" = ""
+"tests/SumTest.php" = "<?php\n"
+[[test.runs]]
+command = "vendor/bin/phpunit --teamcity tests/SumTest.php"
+out = "##teamcity[testStarted name='a']\n"
+[[test.runs]]
+command = "vendor/bin/phpunit --teamcity tests/SumTest.php"
+code = 255
+out = "PHP Fatal error: oh no\n"
+[test.expect]
+message = "No tests ran"
+output = "PHP Fatal error: oh no"
+
+[[test]]
+name = "outside of a test nothing runs"
+open = "tests/SumTest.php:2"
+keys = " at"
+files = { "composer.json" = "{}", "vendor/bin/phpunit" = "", "tests/SumTest.php" = "<?php\n\nclass A\n{\n}\n" }
+[test.expect]
+message = "The cursor is in no test. Space a T runs the whole file"

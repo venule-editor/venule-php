@@ -1,0 +1,147 @@
+# Colours for PHP. A file starts as HTML, and `<?php` leads into the code.
+# Venule reads this file once. How it works is described in Venule's docs/plugins.md.
+
+bare = "php"
+
+[[context]]
+name = "html"
+rules = [
+  { at = "<?php", enter = "php", ink = "mauve" },
+  { at = "<?=", enter = "php", ink = "mauve" },
+  { at = "<?", enter = "php", ink = "mauve" },
+  { at = "<!--", enter = "html comment", ink = "dim", face = "italic" },
+  { at = "</", enter = "tag", word = true, ink = "blue" },
+  { at = "<", enter = "tag", word = true, ink = "blue" },
+]
+
+[[context]]
+name = "tag"
+ink = "yellow"
+end = ">"
+end_ink = "blue"
+marks = "dim"
+rules = [
+  { at = "<?php", enter = "php", ink = "mauve" },
+  { at = "<?=", enter = "php", ink = "mauve" },
+  { at = '"', enter = "attribute", ink = "green" },
+  { at = "'", enter = "attribute single", ink = "green" },
+]
+
+[[context]]
+name = "attribute"
+ink = "green"
+end = '"'
+rules = [
+  { at = "<?php", enter = "php", ink = "mauve" },
+  { at = "<?=", enter = "php", ink = "mauve" },
+]
+
+[[context]]
+name = "attribute single"
+ink = "green"
+end = "'"
+
+[[context]]
+name = "html comment"
+ink = "dim"
+face = "italic"
+end = "-->"
+
+[[context]]
+name = "php"
+any_case = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "?>", leave = true, ink = "mauve" },
+  { at = "/**", enter = "doc", ink = "dim", face = "italic" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "//", line = true, stop = "?>", ink = "dim", face = "italic" },
+  { at = "#[", ink = "teal" },
+  { at = "#", line = true, stop = "?>", ink = "dim", face = "italic" },
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "`", enter = "shell", ink = "green" },
+  { at = "<<<", text = "long text", raw = "long string", ink = "mauve" },
+  { at = "$this", ink = "red" },
+  { at = "$", word = true, ink = "text" },
+]
+
+[context.words]
+mauve = """
+abstract and as break case catch class clone const continue declare default do echo else elseif
+enddeclare endfor endforeach endif endswitch endwhile enum exit die extends final finally fn for
+foreach from function global goto if implements include include_once instanceof insteadof interface
+match namespace new or print private protected public readonly require require_once return static
+switch throw trait try unset use var while xor yield empty isset eval list
+"""
+yellow = "array bool callable float int iterable mixed never object string void self parent"
+peach = "true false null __CLASS__ __DIR__ __FILE__ __FUNCTION__ __LINE__ __METHOD__ __NAMESPACE__ __TRAIT__"
+
+[[context]]
+name = "comment"
+ink = "dim"
+face = "italic"
+end = "*/"
+
+[[context]]
+name = "doc"
+ink = "dim"
+face = "italic"
+end = "*/"
+rules = [
+  { at = "@", word = true, ink = "mauve" },
+  { at = "$", word = true, ink = "sub" },
+]
+
+[[context]]
+name = "string"
+ink = "green"
+end = "'"
+escape = '\'
+
+[[context]]
+name = "text"
+ink = "green"
+end = '"'
+escape = '\'
+rules = [
+  { at = "{$", enter = "part", ink = "sub" },
+  { at = "$", word = true, ink = "text" },
+]
+
+[[context]]
+name = "shell"
+ink = "green"
+end = "`"
+escape = '\'
+rules = [{ at = "$", word = true, ink = "text" }]
+
+[[context]]
+name = "part"
+ink = "text"
+end = "}"
+end_ink = "sub"
+calls = "blue"
+types = "yellow"
+rules = [
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+]
+
+[[context]]
+name = "long text"
+ink = "green"
+label = true
+escape = '\'
+rules = [
+  { at = "{$", enter = "part", ink = "sub" },
+  { at = "$", word = true, ink = "text" },
+]
+
+[[context]]
+name = "long string"
+ink = "green"
+label = true

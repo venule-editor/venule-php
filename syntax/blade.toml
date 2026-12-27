@@ -1,0 +1,164 @@
+# Colours for Laravel's Blade templates, on top of the ones for PHP.
+base = "php.toml"
+bare = "blade"
+
+[[context]]
+name = "blade"
+rules = [
+  { at = "{{--", enter = "blade comment", ink = "dim", face = "italic" },
+  { at = "@{{", ink = "text" },
+  { at = "{{", enter = "echo", ink = "mauve" },
+  { at = "{!!", enter = "raw echo", ink = "mauve" },
+  { at = "@php", enter = "blade php", args = "args", ink = "mauve", alone = true },
+  { at = "@@", word = true, ink = "text", alone = true },
+  { at = "@", word = true, args = "args", ink = "mauve", alone = true },
+  { at = "<?php", enter = "php", ink = "mauve" },
+  { at = "<!--", enter = "html comment", ink = "dim", face = "italic" },
+  { at = "</x-", enter = "blade tag", word = true, ink = "teal" },
+  { at = "<x-", enter = "blade tag", word = true, ink = "teal" },
+  { at = "</", enter = "blade tag", word = true, ink = "blue" },
+  { at = "<", enter = "blade tag", word = true, ink = "blue" },
+]
+
+[[context]]
+name = "blade comment"
+ink = "dim"
+face = "italic"
+end = "--}}"
+
+[[context]]
+name = "blade tag"
+ink = "yellow"
+end = ">"
+end_ink = "blue"
+marks = "dim"
+rules = [
+  { at = "{{", enter = "echo", ink = "mauve" },
+  { at = "@", word = true, args = "args", ink = "mauve", alone = true },
+  { at = '"', enter = "blade attribute", ink = "green" },
+  { at = "'", enter = "attribute single", ink = "green" },
+]
+
+[[context]]
+name = "blade attribute"
+ink = "green"
+end = '"'
+rules = [
+  { at = "{{", enter = "echo", ink = "mauve" },
+  { at = "{!!", enter = "raw echo", ink = "mauve" },
+]
+
+[[context]]
+name = "echo"
+end = "}}"
+end_ink = "mauve"
+any_case = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "$this", ink = "red" },
+  { at = "$", word = true, ink = "text" },
+]
+
+[context.words]
+mauve = """
+abstract and as break case catch class clone const continue declare default do echo else elseif
+enddeclare endfor endforeach endif endswitch endwhile enum exit die extends final finally fn for
+foreach from function global goto if implements include include_once instanceof insteadof interface
+match namespace new or print private protected public readonly require require_once return static
+switch throw trait try unset use var while xor yield empty isset eval list
+"""
+yellow = "array bool callable float int iterable mixed never object string void self parent"
+peach = "true false null __CLASS__ __DIR__ __FILE__ __FUNCTION__ __LINE__ __METHOD__ __NAMESPACE__ __TRAIT__"
+
+[[context]]
+name = "raw echo"
+end = "!!}"
+end_ink = "mauve"
+any_case = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "$this", ink = "red" },
+  { at = "$", word = true, ink = "text" },
+]
+
+[context.words]
+mauve = """
+abstract and as break case catch class clone const continue declare default do echo else elseif
+enddeclare endfor endforeach endif endswitch endwhile enum exit die extends final finally fn for
+foreach from function global goto if implements include include_once instanceof insteadof interface
+match namespace new or print private protected public readonly require require_once return static
+switch throw trait try unset use var while xor yield empty isset eval list
+"""
+yellow = "array bool callable float int iterable mixed never object string void self parent"
+peach = "true false null __CLASS__ __DIR__ __FILE__ __FUNCTION__ __LINE__ __METHOD__ __NAMESPACE__ __TRAIT__"
+
+[[context]]
+name = "blade php"
+ink = "text"
+end = "@endphp"
+end_ink = "mauve"
+any_case = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "$this", ink = "red" },
+  { at = "$", word = true, ink = "text" },
+  { at = "//", line = true, ink = "dim", face = "italic" },
+]
+
+[context.words]
+mauve = """
+abstract and as break case catch class clone const continue declare default do echo else elseif
+enddeclare endfor endforeach endif endswitch endwhile enum exit die extends final finally fn for
+foreach from function global goto if implements include include_once instanceof insteadof interface
+match namespace new or print private protected public readonly require require_once return static
+switch throw trait try unset use var while xor yield empty isset eval list
+"""
+yellow = "array bool callable float int iterable mixed never object string void self parent"
+peach = "true false null __CLASS__ __DIR__ __FILE__ __FUNCTION__ __LINE__ __METHOD__ __NAMESPACE__ __TRAIT__"
+
+[[context]]
+name = "args"
+end = ")"
+end_ink = "dim"
+any_case = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "'", enter = "string", ink = "green" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "$this", ink = "red" },
+  { at = "$", word = true, ink = "text" },
+  { at = "(", enter = "args", ink = "sub" },
+]
+
+[context.words]
+mauve = """
+abstract and as break case catch class clone const continue declare default do echo else elseif
+enddeclare endfor endforeach endif endswitch endwhile enum exit die extends final finally fn for
+foreach from function global goto if implements include include_once instanceof insteadof interface
+match namespace new or print private protected public readonly require require_once return static
+switch throw trait try unset use var while xor yield empty isset eval list
+"""
+yellow = "array bool callable float int iterable mixed never object string void self parent"
+peach = "true false null __CLASS__ __DIR__ __FILE__ __FUNCTION__ __LINE__ __METHOD__ __NAMESPACE__ __TRAIT__"
