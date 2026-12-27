@@ -3,7 +3,7 @@
 PHP and Blade for [Venule](https://github.com/venule-editor/venule).
 
 ```sh
-ven plugin add venule-editor/venule-php
+ven plugin add venule-editor/venule-plugin-php
 ```
 
 It brings colours for PHP and Blade, a language server for completion, problems and jumping around, and these commands:
@@ -46,6 +46,6 @@ Shortcuts can be changed too, see [Plugins](https://github.com/venule-editor/ven
 ## Work on it
 
 ```sh
-ven plugin add ~/code/venule-php     # links your folder
-ven plugin test ~/code/venule-php    # runs the tests, no PHP needed
+ven plugin add ~/code/venule-plugin-php     # links your folder
+ven plugin test ~/code/venule-plugin-php    # runs the tests, no PHP needed
 ```
