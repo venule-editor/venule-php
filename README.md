@@ -1,9 +1,9 @@
 # venule-php
 
-PHP and Blade for [Venule](https://github.com/chriha/venule).
+PHP and Blade for [Venule](https://github.com/venule-editor/venule).
 
 ```sh
-ven plugin add chriha/venule-php
+ven plugin add venule-editor/venule-php
 ```
 
 It brings colours for PHP and Blade, a language server for completion, problems and jumping around, and these commands:
@@ -41,7 +41,7 @@ fill_new_files = true     # namespace and class in new files
 strict_types = false      # declare(strict_types=1) in new files
 ```
 
-Shortcuts can be changed too, see [Plugins](https://github.com/chriha/venule/blob/main/docs/plugins.md#your-settings).
+Shortcuts can be changed too, see [Plugins](https://github.com/venule-editor/venule/blob/main/docs/plugins.md#your-settings).
 
 ## Work on it
 
